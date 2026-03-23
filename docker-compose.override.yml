@@ -1,0 +1,42 @@
+version: "3.9"
+
+# Development overrides — hot reload, exposed ports for debugging
+# Applied automatically by Docker Compose when docker-compose.override.yml is present.
+# Never commit secrets or use this file in production.
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: builder
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./backend/src:/app/src:delegated
+    command: ["node", "--watch", "src/index.js"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: builder
+    expose:
+      - "80"
+    volumes:
+      - ./frontend/src:/app/src:delegated
+      - ./frontend/public:/app/public:delegated
+    command: ["npx", "vite", "--host", "0.0.0.0", "--port", "80"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80"]
+
+  mongo:
+    ports:
+      - "27017:27017"
+
+  minio:
+    ports:
+      - "9000:9000"
+      - "9001:9001"

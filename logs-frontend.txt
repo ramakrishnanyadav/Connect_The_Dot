@@ -1,0 +1,5 @@
+frontend-1  | 
+frontend-1  |   VITE v5.4.21  ready in 1087 ms
+frontend-1  | 
+frontend-1  |   ➜  Local:   http://localhost:80/
+frontend-1  |   ➜  Network: http://172.19.0.3:80/

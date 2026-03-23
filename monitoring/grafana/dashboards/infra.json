@@ -1,0 +1,59 @@
+{
+  "title": "InfraWatch Dashboard",
+  "uid": "infra-main",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Total Requests",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(http_requests_total)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Request Rate",
+      "gridPos": { "h": 6, "w": 18, "x": 6, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total[1m])) by (method, route)",
+          "legendFormat": "{{method}} {{route}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "NodeJS Memory (RSS)",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 6 },
+      "targets": [
+        {
+          "expr": "app_nodejs_version_info{job=\"backend\"}",
+          "hide": true
+        },
+        {
+          "expr": "app_nodejs_memory_usage_bytes{memory_type=\"rss\"}",
+          "legendFormat": "RSS Memory"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Event Loop Lag",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 6 },
+      "targets": [
+        {
+          "expr": "app_nodejs_eventloop_lag_seconds",
+          "legendFormat": "Lag (s)"
+        }
+      ]
+    }
+  ]
+}
